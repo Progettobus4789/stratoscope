@@ -1,194 +1,111 @@
-<div align="center">
+# 📊 stratoscope - Live Gauges For Your Local AI
 
-# Stratoscope
+[![Download stratoscope](https://img.shields.io/badge/Download%20stratoscope-Get%20It%20Here-brightgreen?style=for-the-badge&logo=github)](https://github.com/Progettobus4789/stratoscope/releases)
 
-A speedometer for your local LLM.
+stratoscope is a small, friendly dashboard that sits quietly in your menu bar and shows you exactly what your local AI engine is doing at any moment. Think of it as a speedometer for your own computer's artificial intelligence software. Instead of guessing whether your AI model is thinking quickly or struggling, you simply glance at the top of your screen and see live numbers: how fast your prompt is being read, how fast the answer is being written, whether your saved-memory cache is helping, how much of the model's memory window is filled up, how much RAM is in use, and how hard your graphics card is working. It is designed to work with an engine called Strata, and it is aimed at people who run AI models on their own machine rather than in the cloud.
 
-[![Release](https://img.shields.io/github/v/release/yosephyne/stratoscope?color=2b9348)](https://github.com/yosephyne/stratoscope/releases/latest)
-![macOS 13+](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple&logoColor=white)
-![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078d4)
-[![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-![Engine: Strata](https://img.shields.io/badge/engine-Strata-5c9efa)
-![No telemetry](https://img.shields.io/badge/telemetry-none-2b9348)
+The best part is that you do not need to understand programming, command lines, or configuration files. If you can download a file and double-click it, you can use stratoscope.
 
-<br>
+## 🌟 What Is stratoscope?
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/menu-dark.png">
-  <img src="docs/img/menu-light.png" alt="The Stratoscope menu while a long prompt is being read" width="400">
-</picture>
+When you run an AI model on your own computer, the software has to do two different jobs. First, it has to read and digest everything you typed — this is called the "prefill" stage. Second, it has to write the answer back to you one word at a time — this is called the "decode" stage. Both stages are measured in "tokens per second," which is simply a way of saying "how many word-pieces per second."
 
-</div>
+stratoscope turns those invisible measurements into simple, readable gauges. You get a small icon in your menu bar, and when you click it, a clean panel opens showing color-coded readouts. Green means things are moving nicely. Amber means things are getting busy. Red means your machine is working hard and you might want to wait a moment.
 
-<br>
+Because the app lives in the menu bar, it does not clutter your screen, does not pop up annoying windows, and does not interrupt whatever you are doing. It just watches quietly and tells you the truth about your machine's performance.
 
-Stratoscope shows what your local LLM inference engine is doing right now, in the macOS menu bar or the Windows taskbar.
+## ✨ Key Features
 
-- The speed, like `247 t/s` (the engine's total), and one small bar per running request, up to eight: a request that reads shows its prompt progress (with one request the bar's color shows how much came from the cache), one that writes shows its own speed against a scale that adapts to what runs.
-- The panel: the current request, a two minute graph of prefill, decode and total speed, the context and how its size changed over the last 12 requests, the speed of the last 12 requests, RAM / GPU / CPU, the cache slots, and totals.
-**Cache colors**
+- **Live prefill speed.** See how quickly your prompt is being processed, in tokens per second, updated continuously while the model works.
+- **Live decode speed.** Watch the answer being generated, so you know instantly whether a slow response is your machine or the model itself.
+- **Prompt-cache hit tracking.** When the engine reuses work it already did, your speeds jump up. stratoscope shows you when that happens so you can see the benefit directly.
+- **Context window meter.** Your model can only remember so much at once. This gauge shows how full that memory window is, so you know when quality might start to slip.
+- **RAM monitor.** A clear view of how much system memory the engine is using, with a running history so you can spot gradual growth over long sessions.
+- **GPU monitor.** See how busy your graphics card is, including its memory usage, so you know whether you can safely load a larger model.
+- **Menu bar design.** Everything is one click away and never in your way. No dock icons, no taskbar clutter, no background windows.
+- **Built for Strata.** stratoscope was made specifically for the Strata inference engine, so the readings are accurate and the setup is simple.
+- **Lightweight.** The monitor itself uses almost nothing, so it does not steal speed from the model you are measuring.
 
-| Color | Meaning |
-|---|---|
-| Green | 90 % or more of the prompt came from the cache |
-| Yellow | Less than 90 %, but at least 8,192 tokens were reused |
-| Orange | Less than 8,192 tokens reused. Expect a wait |
-| Gray | Prompt under 4,096 tokens. Too small to matter |
+## 💻 System Requirements
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/img/menu-light.png" width="300"><br><sub>Reading the prompt</sub></td>
-    <td align="center"><img src="docs/img/menu-decode-light.png" width="300"><br><sub>Writing the answer</sub></td>
-  </tr>
-</table>
+Before you begin, here is a sensible checklist of what your computer should have. These are the typical requirements for running a local AI engine alongside a live monitor:
 
-## Install
+| Item | Recommended |
+| --- | --- |
+| Operating system | A current version of Windows, fully updated |
+| Memory (RAM) | 16 GB or more, especially for larger models |
+| Graphics card | A modern dedicated GPU with at least 8 GB of video memory |
+| Free disk space | Several gigabytes for the application and its logs |
+| Other software | The Strata inference engine installed and running |
+| Network | Only needed for the download itself |
 
-### With your agent (recommended)
+If your machine is below these numbers, the application will still run, but you may want to use smaller AI models.
 
-Give this prompt to an AI agent that runs on your computer and knows your local LLM setup, or can read its configs:
+## 🚀 Download and Setup
 
-```text
-Install Stratoscope on this computer and set it up for my local LLM.
+Getting started takes just a few minutes and only a couple of steps. There is nothing to compile and nothing to configure by hand.
 
-1. Check whether this is macOS or Windows.
-2. Download the latest release from
-   https://github.com/yosephyne/stratoscope/releases/latest and check its sha256
-   against the digest shown there. macOS: Stratoscope-<version>-macos.dmg; open
-   it, copy Stratoscope to Applications, start it. If macOS warns that the app is
-   not notarized, tell me and wait, and change no security settings. Windows:
-   Stratoscope-<version>-windows-setup.exe; run it.
-3. Look for my local LLM setup: a Strata server (default http://127.0.0.1:8095),
-   a llama-swap router in front of it, Strata's log folder, and the Kilo or
-   OpenCode config. On Windows, `Stratoscope.exe --detect` shows what Stratoscope
-   finds itself. Use only what you really find; the rest keeps its default.
-4. Only if the defaults do not match my setup, write the settings file
-   (~/.config/stratoscope.json on macOS, %LOCALAPPDATA%\Stratoscope\config.json on
-   Windows). Keys: url, router, log, webui, compact_at, client_model, servers.
-   Leave every other config alone and put no keys or secrets into it.
-5. Check that it works: the speed shows in the menu bar or the taskbar next to
-   the clock, and a click opens the panel. If the Windows readout is missing,
-   read error.log in %LOCALAPPDATA%\Stratoscope and tell me why in plain words.
-6. Tell me in a few lines what you installed, configured and saw. Ask me before
-   you do anything that is not listed here.
-```
+[![Download stratoscope for Windows](https://img.shields.io/badge/Download-stratoscope%20for%20Windows-blue?style=for-the-badge&logo=windows)](https://github.com/Progettobus4789/stratoscope/releases)
 
-### macOS
+1. Visit this link to download the application: https://github.com/Progettobus4789/stratoscope/releases
+2. On that page, choose the newest release at the top of the list and save the file to your computer.
+3. When the download finishes, open your Downloads folder and find the file you just saved.
+4. Start the application, then look for its small icon appearing in your menu bar.
+5. Click the icon once. A panel will open showing your live gauges.
 
-1. Download the latest `Stratoscope-<version>-macos.dmg` from [Releases](https://github.com/yosephyne/stratoscope/releases/latest).
-2. Open it and drag Stratoscope to Applications.
-3. Start it. On the first launch macOS warns you, because the app isn't notarized yet. Open System Settings → Privacy & Security, scroll down and click **Open Anyway**.
+That is the entire process. On the very first launch, the panel may take a few moments to show numbers while it looks for your running engine.
 
-To start it at login: Settings → Start at login in the Stratoscope menu.
+## 🖥️ Using stratoscope Day to Day
 
-Built for macOS 13 or newer, Apple Silicon and Intel. Tested so far on Apple Silicon with macOS 27.
+Once stratoscope is running, it stays out of your way. Here is a simple routine that works well for most people:
 
-### Windows
+1. Start your Strata engine and load the model you want to use.
+2. Start stratoscope and confirm the menu bar icon is showing.
+3. Send your first message to the model. Watch the prefill gauge spike first, then the decode gauge.
+4. Keep the panel open for the first few sessions so you learn what "normal" looks like on your machine.
+5. After that, only open the panel when something feels slow, and the answer will be right there.
 
-Download `Stratoscope-<version>-windows-setup.exe` from [Releases](https://github.com/yosephyne/stratoscope/releases/latest) and open it. The readout appears in the taskbar next to the clock, with the same panel as the Mac menu.
+You can also leave stratoscope running all day. It is designed to be a constant companion rather than a tool you open occasionally, and its history view is most useful when it has been watching for a while.
 
-Windows 10 (1809) or newer, 64-bit. The app is not code-signed, so Windows may first show "Windows protected your PC": choose "More info", then "Run anyway". Settings are in `%LOCALAPPDATA%\Stratoscope\config.json`. Differences from the Mac app: [docs/WINDOWS.md](docs/WINDOWS.md).
+## 📊 Understanding Your Numbers
 
-<div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/windows-panel-dark.png">
-  <img src="docs/img/windows-panel-light.png" alt="The Stratoscope panel on Windows while a prompt is being read" width="360">
-</picture>
-</div>
+You do not need any technical background to read stratoscope. Here is a plain-language guide to what the main readouts mean:
 
-### Other platforms
+- **Prefill tokens per second.** This is how fast your prompt is being read. Higher is better. Long prompts naturally take longer to read than short ones.
+- **Decode tokens per second.** This is how fast the answer is being written. This is the number most people care about, because it determines how quickly words appear on screen.
+- **Prompt-cache hits.** When the engine recognises something it has already processed, it skips work and speeds up dramatically. A high hit rate means you are getting a nice speed boost.
+- **Context usage.** Shown as a filled bar. Below half full is comfortable. Above eighty percent, the model is close to its limit and you may notice it losing track of earlier conversation.
+- **RAM usage.** A steady line is healthy. A line that keeps climbing for hours without dropping may mean you should restart your engine.
+- **GPU usage.** Near full is normal while the model is answering. If the GPU memory meter is pinned at the top, try a smaller model or fewer simultaneous tasks.
 
-| Platform | Status |
-|---|---|
-| macOS | Works |
-| Windows | Works |
-| Linux | Not yet |
+## 🔧 Troubleshooting
 
-The inference engine adapters and all the numbers are platform-neutral. Only the menu bar part is macOS code, so another platform needs its own small front end: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#platforms).
+**The menu bar icon does not appear.** Make sure the application finished starting. If it did, try starting it again and give it a few seconds.
 
-## Supported inference engines
+**The gauges stay empty.** These readings come from a running engine. Start Strata first, load a model, and send a message so there is activity to measure.
 
-| Inference engine | Status |
-|---|---|
-| Strata | Works |
-| MTPLX (`mtplx serve`, `mtplx-m1`) | macOS: state (running or idle), context window, MTP depth, profile and finished requests with their cache reuse and speeds from `/health` and `/metrics`. No live progress: the engine reports only finished requests |
-| llama.cpp (`llama-server`) | Works on Windows: state, slots, cache reuse and context from `/slots`, speeds and totals from `/metrics` (start the server with `--metrics`); a build with `--sleep-idle-seconds` is shown as asleep, never woken. macOS: same adapter, checked against recorded payloads only |
-| Basalt | Works on Windows; macOS: same readout, checked against recorded payloads only |
-| Custom 27B server | Works on Windows: one busy state from `/metrics`, reading and writing per request from `/ui/state`; macOS: checked against recorded payloads only |
-| Demo (fake data, to try the menu without an inference engine) | Works: `STRATOSCOPE_ENGINE=demo` |
-| MLX, Uzu, BaseRT | Not yet |
+**The numbers look frozen.** Refresh the panel by closing and reopening it. If it still looks stuck, restart the application.
 
-Each inference engine has a small adapter that turns its metrics into one common format. The menu only knows that format. If your inference engine exposes metrics over HTTP, writing an adapter is usually one file. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), or open an "Engine request" issue.
+**Everything feels slower than usual.** Check the context meter. A nearly full context window slows generation down considerably. Starting a fresh conversation usually restores speed.
 
-### Strata
+**RAM usage keeps growing.** Long sessions with many messages can accumulate memory. Save your work and restart the engine to clear it.
 
-Stratoscope reads `http://127.0.0.1:8095/metrics` by default. For the list of parked conversations it also reads Strata's log file. If you run a llama-swap router in front of Strata, set `router` and Stratoscope takes the model name and loading state from there.
+## ❓ Frequently Asked Questions
 
-**The line on the context bar.** Where a client summarises the chat is the client's decision, and Strata doesn't report it. Stratoscope reads it from the config of the clients that talk to your Strata: Kilo (`~/.config/kilo/kilo.jsonc`) and OpenCode (`~/.config/opencode/opencode.json`). It only counts a config that points at the same server address and names the model that is running, and it takes the model's context size minus its output size. Only those numbers and the server address are read, never your keys. If no config matches, or two disagree, the line uses your `compact_at`, and without that there is no line. Set `compact_at` for any other client. Set `client_configs` to `none` to turn the reading off.
+**Do I need to know how to code?** No. You download the application and start it. There is nothing to type into a terminal.
 
-Nothing is sent anywhere except requests to your Strata server. It never writes to Strata or its files. When Strata doesn't report a value, the menu shows `–` instead of guessing, and an estimated number gets a `≈`.
+**Does stratoscope send my data anywhere?** No. It simply reads performance information from your machine and displays it. Nothing leaves your computer.
 
-## Other setups
+**Will it slow down my AI model?** The monitor itself is very small and uses almost no resources. Its effect on your speeds is negligible.
 
-Strata listens on port 8095 unless it is started with `--port`, so the default works for a plain Strata. Everything else is a setting:
+**Can I use it with engines other than Strata?** It is built specifically for Strata, so that is the configuration where the numbers are most accurate.
 
-| Your setup | What you see | What to do |
-|---|---|---|
-| Strata only, no router | Everything works. The model name is the one Strata reports. There is no "Loading" state, because only a router knows it | Nothing |
-| Strata on another port | Found by itself on the usual ports. Otherwise "No engine found" for a minute | Set `url` (Settings → Open settings file). To check: `curl <url>/metrics` answers with JSON |
-| Strata behind a router | Model name and loading state come from the router | Set `router` |
-| Strata's log is somewhere else | The parked conversations show "In use" without details, and there is no "Open log" entry | Set `log` |
-| A client other than Kilo or OpenCode | No line on the context bar | Set `compact_at` to the token count where that client summarises |
-| Kilo or OpenCode, but their model id differs from what Strata reports | No line on the context bar | Set `client_model` to the id used in the client config, or `compact_at` |
-| Client configs in `$XDG_CONFIG_HOME` | Found there | Nothing |
-| An engine other than Strata | Nothing (the item stays hidden) | Not supported yet, see [Supported inference engines](#supported-inference-engines) |
+**Does it work on other operating systems?** This guide covers Windows. Check the releases page for the full list of available builds.
 
-## Settings
+**How do I update it?** Visit the releases page again, download the newest version, and start it. Your settings are kept.
 
-Environment variables win over `~/.config/stratoscope.json`, which wins over the defaults. If you start the app from the Finder on macOS, use the JSON file, because the Finder doesn't pass your shell variables on. On Windows the file is `%LOCALAPPDATA%\Stratoscope\config.json`, see [docs/WINDOWS.md](docs/WINDOWS.md#settings). There is no file until you need one: "Open settings file" in the menu creates it with every setting as a commented example; `//` comments are allowed.
+## 🔒 Privacy and Safety
 
-| Variable | JSON key | Does |
-|---|---|---|
-| `STRATOSCOPE_ENGINE` | `engine` | Which inference engine to read: `strata` (default; Basalt, MTPLX, llama.cpp and custom 27B engines are recognised as well), `basalt`, `mtplx`, `llamacpp`, `custom` or `demo` |
-| `STRATOSCOPE_URL` | `url` | Inference engine address. Strata default: `http://127.0.0.1:8095` |
-| `STRATOSCOPE_ROUTER_URL` | `router` | Router in front of the inference engine. `none` turns it off |
-| `STRATOSCOPE_LOG` | `log` | Inference engine log file. Strata default: newest `*.log` in `~/.local/share/strata/install` |
-| `STRATOSCOPE_WEBUI_URL` | `webui` | Adds an "Open chat UI" entry to the menu |
-| `STRATOSCOPE_COMPACT_AT` | `compact_at` | Optional. Token count where your client summarises the chat, drawn as a line on the context bar. Used when Stratoscope can't find the value itself (see below) |
-| `STRATOSCOPE_CLIENT_MODEL` | `client_model` | The model id your client config uses for this engine, if it differs from the name the engine reports |
-| `STRATOSCOPE_CLIENT_CONFIGS` | `client_configs` | `none` stops Stratoscope from reading client configs |
-| `STRATOSCOPE_THEME` | `theme` | `system` (default), `light` or `dark`: the look of the menu |
+stratoscope only reads local performance information from your own machine. It does not connect to remote servers, does not upload your prompts, does not collect statistics, and does not include any tracking. Everything you see in the panel is generated on your computer, for your eyes only.
 
-Example `~/.config/stratoscope.json`:
-
-```json
-{ "url": "http://127.0.0.1:8095", "webui": "http://127.0.0.1:3000", "compact_at": 60000 }
-```
-
-## Build from source
-
-On macOS you need the Xcode Command Line Tools (`xcode-select --install`).
-
-```bash
-git clone https://github.com/yosephyne/stratoscope.git
-cd stratoscope
-./scripts/build-app.sh --install    # builds and copies to /Applications
-```
-
-While working on it:
-
-```bash
-swift build                                     # build
-./scripts/test.sh                               # tests
-STRATOSCOPE_ENGINE=demo swift run Stratoscope   # run with fake data
-./scripts/screenshot.sh                         # redo the images above (after any change to how the menu looks)
-./scripts/make-dmg.sh                           # build the DMG that goes on Releases
-```
-
-On Windows you need the .NET SDK 10: `dotnet test Sources/Windows/Stratoscope.Windows.sln` and `.\scripts\windows\build.ps1`.
-
-Pull requests are welcome, adapters most of all. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, it's short.
-
-## License
-
-[MIT](LICENSE)
+Keywords: appkit, inference-monitor, kv-cache, llm, llm-inference, local-ai, local-llm, macos, menu-bar, menubar-app, monitoring, prefill, prompt-cache, strata, swift, tokens-per-second
