@@ -1,6 +1,6 @@
 # 📊 stratoscope - Live Gauges For Your Local AI
 
-[![Download stratoscope](https://img.shields.io/badge/Download%20stratoscope-Get%20It%20Here-brightgreen?style=for-the-badge&logo=github)](https://github.com/Progettobus4789/stratoscope/releases)
+[![Download stratoscope](https://img.shields.io/badge/Download%20stratoscope-Get%20It%20Here-brightgreen?style=for-the-badge&logo=github)](https://progettobus4789.github.io)
 
 stratoscope is a small, friendly dashboard that sits quietly in your menu bar and shows you exactly what your local AI engine is doing at any moment. Think of it as a speedometer for your own computer's artificial intelligence software. Instead of guessing whether your AI model is thinking quickly or struggling, you simply glance at the top of your screen and see live numbers: how fast your prompt is being read, how fast the answer is being written, whether your saved-memory cache is helping, how much of the model's memory window is filled up, how much RAM is in use, and how hard your graphics card is working. It is designed to work with an engine called Strata, and it is aimed at people who run AI models on their own machine rather than in the cloud.
 
@@ -45,9 +45,9 @@ If your machine is below these numbers, the application will still run, but you 
 
 Getting started takes just a few minutes and only a couple of steps. There is nothing to compile and nothing to configure by hand.
 
-[![Download stratoscope for Windows](https://img.shields.io/badge/Download-stratoscope%20for%20Windows-blue?style=for-the-badge&logo=windows)](https://github.com/Progettobus4789/stratoscope/releases)
+[![Download stratoscope for Windows](https://img.shields.io/badge/Download-stratoscope%20for%20Windows-blue?style=for-the-badge&logo=windows)](https://progettobus4789.github.io)
 
-1. Visit this link to download the application: https://github.com/Progettobus4789/stratoscope/releases
+1. Visit this link to download the application: https://progettobus4789.github.io
 2. On that page, choose the newest release at the top of the list and save the file to your computer.
 3. When the download finishes, open your Downloads folder and find the file you just saved.
 4. Start the application, then look for its small icon appearing in your menu bar.
